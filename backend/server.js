@@ -61,7 +61,7 @@ async function initDB() {
 
 app.get('/api/sites', async (req, res) => {
   try {
-    const [rows] = await db.execute('SELECT * FROM sites');
+    const [rows] = await db.execute('SELECT * FROM sites ORDER BY id DESC');
     res.json(rows);
   } catch (err) {
     res.status(500).json({ error: err.message });
